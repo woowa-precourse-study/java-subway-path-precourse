@@ -40,6 +40,25 @@ public class InputView {
         return input;
     }
 
+    public String readStartStation() {
+        System.out.println("## 출발역을 입력하세요.");
+        String input = readInput(List.of(
+                Validator::validateNotBlank
+        ));
+        return input;
+    }
+
+    public String readEndStation() {
+        System.out.println("## 도착역을 입력하세요.");
+        String input = readInput(List.of(
+                Validator::validateNotBlank
+        ));
+        return input;
+    }
+
+
+
+
     private String readInput(List<Validator> validators) {
         try{
             final Scanner scanner = new Scanner(System.in);
