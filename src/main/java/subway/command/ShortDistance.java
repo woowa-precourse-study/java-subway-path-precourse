@@ -47,7 +47,17 @@ public class ShortDistance implements Command {
         List<String> shortestPath = dijkstraShortestPath.getPath(start.getName(), end.getName()).getVertexList();
 
 
-        OutputView.printDistanceResult(shortestPath);
+        int totalDistance=0;
+        int totalTime=0;
+        for (int i=0;i<shortestPath.size()-1;i++){
+            Station s1=StationRepository.findByName(shortestPath.get(i));
+            Station s2=StationRepository.findByName(shortestPath.get(i+1));
+            StationPair sp=StationRepository.findByNames(s1,s2);
+            totalDistance+=sp.getDistance();
+            totalTime+=sp.getTime();
+        }
+
+        OutputView.printDistanceResult(shortestPath,totalDistance,totalTime);
     }
 }
 

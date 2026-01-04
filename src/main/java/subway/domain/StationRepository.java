@@ -24,11 +24,27 @@ public class StationRepository {
     }
 
     public static Station findByName(String name) {
-        Optional<Station> crew = stations.stream()
+        Optional<Station> station = stations.stream()
                 .filter(a -> a.getName().equals(name))
                 .findFirst();
 
-        return crew.orElseThrow(
+        return station.orElseThrow(
+                () -> new IllegalArgumentException("[ERROR] 등록되지 않은 역입니다.")
+        );
+    }
+
+    public static StationPair findByNames(Station station1, Station station2) {
+        Optional<StationPair> stationPair = stationPairs.stream()
+                .filter(a -> a.getStationPair().equals(List.of(station1,station2)))
+                .findFirst();
+
+        if (stationPair.isEmpty()){
+            stationPair = stationPairs.stream()
+                    .filter(a -> a.getStationPair().equals(List.of(station1,station2)))
+                    .findFirst();
+        }
+
+        return stationPair.orElseThrow(
                 () -> new IllegalArgumentException("[ERROR] 등록되지 않은 역입니다.")
         );
     }
