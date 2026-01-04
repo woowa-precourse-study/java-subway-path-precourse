@@ -14,13 +14,13 @@ public interface Validator {
 
     static void validateFunction(String input) {
         if (!Set.of("1","Q").contains(input)) {
-            throw new IllegalArgumentException("[ERROR] 입력이 올바르지 않습니다.");
+            throw new IllegalArgumentException("[ERROR] 올바르지 않은 입력입니다.");
         }
     }
 
     static void validateChoice(String input) {
         if (!Set.of("1","2","B").contains(input)) {
-            throw new IllegalArgumentException("[ERROR] 입력이 올바르지 않습니다.");
+            throw new IllegalArgumentException("[ERROR] 올바르지 않은 입력입니다.");
         }
     }
 

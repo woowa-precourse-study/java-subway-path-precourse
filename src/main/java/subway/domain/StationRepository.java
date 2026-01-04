@@ -23,6 +23,13 @@ public class StationRepository {
         stationPairs.add(stationPair);
     }
 
+    public static  void validateDifferentStation(Station station1,Station station2){
+        if (station1==station2){
+            throw new IllegalArgumentException("[ERROR] 출발역과 도착역이 동일합니다.");
+        }
+    }
+
+
     public static Station findByName(String name) {
         Optional<Station> station = stations.stream()
                 .filter(a -> a.getName().equals(name))

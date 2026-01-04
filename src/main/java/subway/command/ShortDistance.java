@@ -3,19 +3,23 @@ package subway.command;
 import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
 import org.jgrapht.graph.DefaultWeightedEdge;
 import org.jgrapht.graph.WeightedMultigraph;
+import subway.controller.Controller;
 import subway.controller.InputView;
 import subway.controller.OutputView;
 import subway.domain.Station;
 import subway.domain.StationPair;
 import subway.domain.StationRepository;
+import subway.service.Service;
 
 import java.util.List;
 
 public class ShortDistance implements Command {
     private final InputView inputView;
+    private final Service service;
 
-    public ShortDistance(InputView inputView) {
+    public ShortDistance(InputView inputView, Service service) {
         this.inputView=inputView;
+        this.service=service;
     }
 
     @Override
@@ -26,26 +30,9 @@ public class ShortDistance implements Command {
     public void calculateDistance() {
         Station start=StationRepository.findByName(inputView.readStartStation());
         Station end=StationRepository.findByName(inputView.readEndStation());
+        StationRepository.validateDifferentStation(start,end);
 
-        WeightedMultigraph<String, DefaultWeightedEdge> graph
-                = new WeightedMultigraph(DefaultWeightedEdge.class);
-
-        for (Station station:StationRepository.stations()){
-            graph.addVertex(station.getName());
-        }
-
-        for (StationPair stationPair:StationRepository.stationPairs()){
-            Station station1=stationPair.getStationPair().getFirst();
-            Station station2=stationPair.getStationPair().getLast();
-
-            graph.setEdgeWeight(graph.addEdge(station1.getName(), station2.getName()), stationPair.getDistance());
-            graph.setEdgeWeight(graph.addEdge(station2.getName(), station1.getName()), stationPair.getDistance());
-
-        }
-
-        DijkstraShortestPath dijkstraShortestPath = new DijkstraShortestPath(graph);
-        List<String> shortestPath = dijkstraShortestPath.getPath(start.getName(), end.getName()).getVertexList();
-
+        List<String> shortestPath = service.getDijkstraDistance(start, end);
 
         int totalDistance=0;
         int totalTime=0;
@@ -59,6 +46,8 @@ public class ShortDistance implements Command {
 
         OutputView.printDistanceResult(shortestPath,totalDistance,totalTime);
     }
+
+
 }
 
 

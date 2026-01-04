@@ -17,7 +17,7 @@ public class Controller {
     private Map<String, Command> commands = new HashMap<>();
     private final InputView inputView;
     private final Service service;
-    static final int MAX_RETRY = 10;
+    public static final int MAX_RETRY = 10;
 
     public Controller(Service service) {
         this.inputView = new InputView();
@@ -30,35 +30,55 @@ public class Controller {
     public void run() {
 
         while (true){
-            String input = doRetry(
-                    inputView::readMessage,
-                    "[ERROR] 유효하지 입력입니다."
-            );
+            String input = doRetry(inputView::readMessage);
 
             if (input.equals("Q")){
                 return;
             }
 
-            String choice = doRetry(
-                    inputView::readChoice,
-                    "[ERROR] 유효하지 입력입니다."
-            );
-
-            if (choice.equals("B")){
-                continue;
-            }
-
-            Command command = commands.get(choice);
-            command.execute();
+//            String choice = doRetry(inputView::readChoice);
+//
+//            if (choice.equals("B")){
+//                continue;
+//            }
+//
+//            Command command = commands.get(choice);
+//            command.execute();
+//            doRetryCommand(command);
+            doRetryCommand();
 
         }
 
 
     }
 
+    private void doRetryCommand() {
+
+        int retry = 0;
+        while (true) {
+            try {
+                String choice = doRetry(inputView::readChoice);
+
+                if (choice.equals("B")){
+                    continue;
+                }
+                Command command = commands.get(choice);
+                command.execute();
+                break;
+            } catch (IllegalArgumentException e) {
+                retry++;
+                System.out.println(e.getMessage());
+
+                if (retry >= MAX_RETRY) {
+                    throw new IllegalStateException("입력 횟수를 초과했습니다.");
+                }
+            }
+        }
+    }
+
     private void initCommands() {
-        commands.put("1", new ShortDistance(inputView));
-        commands.put("2", new ShortTime(inputView));
+        commands.put("1", new ShortDistance(inputView,service));
+        commands.put("2", new ShortTime(inputView,service));
         commands.put("Q", new Quit());
     }
 
@@ -92,14 +112,14 @@ public class Controller {
 
     }
 
-    private <T> T doRetry(Supplier<T> action, String errorMessage) {
+    private <T> T doRetry(Supplier<T> action) {
         int retry = 0;
         while (true) {
             try {
                 return action.get();
             } catch (IllegalArgumentException e) {
                 retry++;
-                System.out.println(errorMessage);
+                System.out.println(e.getMessage());
 
                 if (retry >= MAX_RETRY) {
                     throw new IllegalStateException("입력 횟수를 초과했습니다.");

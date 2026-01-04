@@ -8,6 +8,7 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class InputView {
+    private final static Scanner scanner = new Scanner(System.in);
 
     public String readMessage() {
         System.out.println("""
@@ -61,7 +62,6 @@ public class InputView {
 
     private String readInput(List<Validator> validators) {
         try{
-            final Scanner scanner = new Scanner(System.in);
             String input = scanner.next().trim();
             for (Validator v : validators) {
                 v.validate(input);

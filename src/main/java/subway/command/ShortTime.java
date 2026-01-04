@@ -8,14 +8,17 @@ import subway.controller.OutputView;
 import subway.domain.Station;
 import subway.domain.StationPair;
 import subway.domain.StationRepository;
+import subway.service.Service;
 
 import java.util.List;
 
 public class ShortTime implements Command {
     private final InputView inputView;
+    private final Service service;
 
-    public ShortTime(InputView inputView) {
+    public ShortTime(InputView inputView,Service service) {
         this.inputView=inputView;
+        this.service=service;
     }
 
     @Override
@@ -26,25 +29,9 @@ public class ShortTime implements Command {
     public void calculateTime() {
         Station start= StationRepository.findByName(inputView.readStartStation());
         Station end=StationRepository.findByName(inputView.readEndStation());
+        StationRepository.validateDifferentStation(start,end);
 
-        WeightedMultigraph<String, DefaultWeightedEdge> graph
-                = new WeightedMultigraph(DefaultWeightedEdge.class);
-
-        for (Station station:StationRepository.stations()){
-            graph.addVertex(station.getName());
-        }
-
-        for (StationPair stationPair:StationRepository.stationPairs()){
-            Station station1=stationPair.getStationPair().getFirst();
-            Station station2=stationPair.getStationPair().getLast();
-
-            graph.setEdgeWeight(graph.addEdge(station1.getName(), station2.getName()), stationPair.getTime());
-            graph.setEdgeWeight(graph.addEdge(station2.getName(), station1.getName()), stationPair.getTime());
-
-        }
-
-        DijkstraShortestPath dijkstraShortestPath = new DijkstraShortestPath(graph);
-        List<String> shortestPath = dijkstraShortestPath.getPath(start.getName(), end.getName()).getVertexList();
+        List<String> shortestPath = service.getDijkstraTime(start, end);
 
 
         int totalDistance=0;
@@ -60,6 +47,9 @@ public class ShortTime implements Command {
         OutputView.printDistanceResult(shortestPath,totalDistance,totalTime);
 
     }
+
+
+
 }
 
 
