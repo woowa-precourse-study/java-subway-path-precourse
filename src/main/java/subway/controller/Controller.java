@@ -4,14 +4,13 @@ import subway.command.Command;
 import subway.command.ShortDistance;
 import subway.command.Quit;
 import subway.command.ShortTime;
-import subway.domain.Line;
-import subway.domain.LineRepository;
-import subway.domain.Station;
-import subway.domain.StationRepository;
+import subway.domain.*;
 import subway.service.Service;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 
 public class Controller {
@@ -76,9 +75,20 @@ public class Controller {
         LineRepository.addLine(new Line("3호선"));
         LineRepository.addLine(new Line("신분당선"));
 
-
-
-
+        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("교대역"),
+                StationRepository.findByName("강남역")),2,3));
+        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("강남역"),
+                StationRepository.findByName("역삼역")),2,3));
+        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("교대역"),
+                StationRepository.findByName("남부터미널역")),3,2));
+        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("남부터미널역"),
+                StationRepository.findByName("양재역")),6,5));
+        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("양재역"),
+                StationRepository.findByName("매봉역")),1,1));
+        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("강남역"),
+                StationRepository.findByName("양재역")),2,8));
+        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("양재역"),
+                StationRepository.findByName("양재시민의숲역")),10,3));
 
     }
 
