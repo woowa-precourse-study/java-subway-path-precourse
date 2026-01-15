@@ -5,10 +5,10 @@ import subway.exception.Validator;
 
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Scanner;
+//import java.util.Scanner;
 
 public class InputView {
-    private final static Scanner scanner = new Scanner(System.in);
+//    private final static Scanner scanner = new Scanner(System.in);
 
     public String readMessage() {
         System.out.println("""
@@ -58,11 +58,10 @@ public class InputView {
     }
 
 
-
-
     private String readInput(List<Validator> validators) {
         try{
-            String input = scanner.next().trim();
+            String input = Console.readLine().trim();
+//            String input = scanner.next().trim();
             for (Validator v : validators) {
                 v.validate(input);
             }

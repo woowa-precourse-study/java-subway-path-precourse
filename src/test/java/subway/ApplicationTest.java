@@ -54,10 +54,21 @@ class ApplicationTest extends NsTest {
     @Test
     void 존재하지않은_역_예외_테스트() {
         assertSimpleTest(() -> {
-            runException("1","1","짱구역","B","Q");
+            runException("1","1","짱수역","B","Q");
             assertThat(output()).contains("[ERROR] 등록되지 않은 역입니다.");
         });
     }
+
+//    @Test
+//    void 연결되지않은_역_예외_테스트() {
+//        // 초기 설정 필요
+////        stationGroup.addStation(new Station("짱구역"));
+////        lineGroup.addLine(new Line("짱구선"));
+//        assertSimpleTest(() -> {
+//            runException("1","1","강남역","짱구역","Q");
+//            assertThat(output()).contains("[ERROR] 출발역과 도착역이 연결되어 있지 않습니다.");
+//        });
+//    }
 
 
     @Override

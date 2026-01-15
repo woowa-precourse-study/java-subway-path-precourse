@@ -10,50 +10,35 @@ import subway.service.Service;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Supplier;
 
 public class Controller {
     private Map<String, Command> commands = new HashMap<>();
     private final InputView inputView;
     private final Service service;
+    private final StationGroup stationGroup = new StationGroup();
+    private final LineGroup lineGroup = new LineGroup();
     public static final int MAX_RETRY = 10;
 
     public Controller(Service service) {
         this.inputView = new InputView();
         this.service = service;
-        initCommands();
         initSetting();
-
+        initCommands();
     }
 
     public void run() {
-
         while (true){
             String input = doRetry(inputView::readMessage);
 
             if (input.equals("Q")){
                 return;
             }
-
-//            String choice = doRetry(inputView::readChoice);
-//
-//            if (choice.equals("B")){
-//                continue;
-//            }
-//
-//            Command command = commands.get(choice);
-//            command.execute();
-//            doRetryCommand(command);
             doRetryCommand();
-
         }
-
-
     }
 
     private void doRetryCommand() {
-
         int retry = 0;
         while (true) {
             try {
@@ -77,38 +62,39 @@ public class Controller {
     }
 
     private void initCommands() {
-        commands.put("1", new ShortDistance(inputView,service));
-        commands.put("2", new ShortTime(inputView,service));
+        commands.put("1", new ShortDistance(inputView,service,stationGroup));
+        commands.put("2", new ShortTime(inputView,service,stationGroup));
         commands.put("Q", new Quit());
     }
 
     private void initSetting() {
-        StationRepository.addStation(new Station("교대역"));
-        StationRepository.addStation(new Station("강남역"));
-        StationRepository.addStation(new Station("역삼역"));
-        StationRepository.addStation(new Station("남부터미널역"));
-        StationRepository.addStation(new Station("양재역"));
-        StationRepository.addStation(new Station("양재시민의숲역"));
-        StationRepository.addStation(new Station("매봉역"));
+        stationGroup.addStation(new Station("교대역"));
+        stationGroup.addStation(new Station("강남역"));
+        stationGroup.addStation(new Station("역삼역"));
+        stationGroup.addStation(new Station("남부터미널역"));
+        stationGroup.addStation(new Station("양재역"));
+        stationGroup.addStation(new Station("양재시민의숲역"));
+        stationGroup.addStation(new Station("매봉역"));
 
-        LineRepository.addLine(new Line("2호선"));
-        LineRepository.addLine(new Line("3호선"));
-        LineRepository.addLine(new Line("신분당선"));
+        lineGroup.addLine(new Line("2호선"));
+        lineGroup.addLine(new Line("3호선"));
+        lineGroup.addLine(new Line("신분당선"));
 
-        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("교대역"),
-                StationRepository.findByName("강남역")),2,3));
-        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("강남역"),
-                StationRepository.findByName("역삼역")),2,3));
-        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("교대역"),
-                StationRepository.findByName("남부터미널역")),3,2));
-        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("남부터미널역"),
-                StationRepository.findByName("양재역")),6,5));
-        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("양재역"),
-                StationRepository.findByName("매봉역")),1,1));
-        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("강남역"),
-                StationRepository.findByName("양재역")),2,8));
-        StationRepository.addStationPair(new StationPair(List.of(StationRepository.findByName("양재역"),
-                StationRepository.findByName("양재시민의숲역")),10,3));
+
+        stationGroup.addStationPair(new StationPair(List.of(stationGroup.findByName("교대역"),
+                stationGroup.findByName("강남역")),2,3));
+        stationGroup.addStationPair(new StationPair(List.of(stationGroup.findByName("강남역"),
+                stationGroup.findByName("역삼역")),2,3));
+        stationGroup.addStationPair(new StationPair(List.of(stationGroup.findByName("교대역"),
+                stationGroup.findByName("남부터미널역")),3,2));
+        stationGroup.addStationPair(new StationPair(List.of(stationGroup.findByName("남부터미널역"),
+                stationGroup.findByName("양재역")),6,5));
+        stationGroup.addStationPair(new StationPair(List.of(stationGroup.findByName("양재역"),
+                stationGroup.findByName("매봉역")),1,1));
+        stationGroup.addStationPair(new StationPair(List.of(stationGroup.findByName("강남역"),
+                stationGroup.findByName("양재역")),2,8));
+        stationGroup.addStationPair(new StationPair(List.of(stationGroup.findByName("양재역"),
+                stationGroup.findByName("양재시민의숲역")),10,3));
 
     }
 
